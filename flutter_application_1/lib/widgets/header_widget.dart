@@ -1,0 +1,78 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class HeaderWidget extends StatelessWidget {
+  final String name;
+  final String role;
+  final int level;
+
+  const HeaderWidget({
+    super.key,
+    required this.name,
+    required this.role,
+    required this.level,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.cyanAccent, Colors.black12],
+          begin: .topStart,
+          end: .bottomEnd,
+        ),
+      ),
+      padding: EdgeInsets.all(20),
+      child: Row(
+        children: [
+          Stack(
+            children: [
+              CircleAvatar(
+                radius: 100,
+                backgroundImage: NetworkImage(
+                  "https://picsum.photos/id/1/200/300",
+                ),
+              ),
+              Positioned(
+                right: 3,
+                bottom: 0,
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    color: Colors.pinkAccent,
+                  ),
+                  child: Text(
+                    "level $level",
+                    style: TextStyle(
+                      color: const Color.fromARGB(255, 31, 30, 29),
+                      fontSize: 10,
+                      fontWeight: .bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    color: CupertinoColors.placeholderText,
+                    fontWeight: .w400,
+                  ),
+                ),
+                Text("Prak pemrograman mobile"),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
