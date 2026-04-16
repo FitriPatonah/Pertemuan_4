@@ -78,6 +78,7 @@ class HomePage extends StatelessWidget {
                 ],
               ),
               Text("Quest List"),
+              Text("Hello PR"),
               QuestListWidget(quests: questList),
             ],
           ),
